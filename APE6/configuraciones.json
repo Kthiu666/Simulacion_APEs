@@ -1,0 +1,13 @@
+{
+  "n": 10000,
+  "intervalos": 10,
+  "alpha": 0.05,
+  "repeticiones": 5,
+  "calentamientos": 2,
+  "tamanos_pi": [1000, 10000, 100000, 1000000],
+  "generadores": [
+    {"nombre": "referencia", "semilla": 42, "a": 1664525, "c": 1013904223, "m": 4294967296},
+    {"nombre": "ciclo_corto", "semilla": 0, "a": 1, "c": 1, "m": 100},
+    {"nombre": "colapsado", "semilla": 3, "a": 4, "c": 0, "m": 256}
+  ]
+}
