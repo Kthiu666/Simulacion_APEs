@@ -1,0 +1,3 @@
+# Solo para regenerar gráficas e informe; las simulaciones no usan paquetes externos.
+matplotlib>=3.11,<4
+reportlab>=5.1,<6
