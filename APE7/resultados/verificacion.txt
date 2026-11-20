@@ -1,0 +1,9 @@
+test_cli_rechaza_entradas_invalidas (__main__.Verificacion.test_cli_rechaza_entradas_invalidas) ... ok
+test_equivalencia_con_semillas_limite (__main__.Verificacion.test_equivalencia_con_semillas_limite) ... ok
+test_modelo_y_validacion (__main__.Verificacion.test_modelo_y_validacion) ... ok
+test_vector_conocido (__main__.Verificacion.test_vector_conocido) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.341s
+
+OK

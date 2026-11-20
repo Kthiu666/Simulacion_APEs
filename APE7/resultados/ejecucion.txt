@@ -1,0 +1,37 @@
+$ java -version
+openjdk version "27" 2026-09-15
+OpenJDK Runtime Environment (build 27)
+OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)
+
+$ javac -version
+javac 27
+
+$ javac -encoding UTF-8 -d build java/Experimento.java java/GeneradorLCG.java java/Main.java java/SimulacionMonteCarlo.java
+
+$ /home/katty/Documentos/5A/SIMULACION/Simulacion_APEs/APE7/.venv/bin/python3 python/main.py --semilla 2026 --repeticiones 7 --salida resultados
+PYTHON | Monte Carlo geométrico | semilla = 2026
+         N     Dentro    Pi estimado   Error absoluto    Mediana ms
+      1000        789    3.156000000      0.014407346      0.326128
+     10000       7820    3.128000000      0.013592654      3.019972
+    100000      78414    3.136560000      0.005032654     30.592259
+   1000000     785888    3.143552000      0.001959346    316.110143
+
+$ java -cp build Main --semilla 2026 --repeticiones 7 --salida resultados
+JAVA | Monte Carlo geométrico | semilla = 2026
+         N     Dentro    Pi estimado   Error absoluto    Mediana ms
+      1000        789    3.156000000      0.014407346      0.002293
+     10000       7820    3.128000000      0.013592654      0.026456
+    100000      78414    3.136560000      0.005032654      0.239624
+   1000000     785888    3.143552000      0.001959346      2.362839
+
+VERIFICACIÓN CORRECTA: 20 estados y uniformes, conteos, pi y errores coinciden en ambos lenguajes.
+$ /home/katty/Documentos/5A/SIMULACION/Simulacion_APEs/APE7/.venv/bin/python3 tests/verificar.py
+test_cli_rechaza_entradas_invalidas (__main__.Verificacion.test_cli_rechaza_entradas_invalidas) ... ok
+test_equivalencia_con_semillas_limite (__main__.Verificacion.test_equivalencia_con_semillas_limite) ... ok
+test_modelo_y_validacion (__main__.Verificacion.test_modelo_y_validacion) ... ok
+test_vector_conocido (__main__.Verificacion.test_vector_conocido) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.341s
+
+OK
