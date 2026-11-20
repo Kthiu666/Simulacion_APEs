@@ -1,0 +1,13 @@
+test_chi_fronteras_y_frecuencias (test_practica.PruebasMatematicas.test_chi_fronteras_y_frecuencias) ... ok
+test_contraste_scipy_en_todas_las_configuraciones (test_practica.PruebasMatematicas.test_contraste_scipy_en_todas_las_configuraciones) ... ok
+test_entradas_invalidas (test_practica.PruebasMatematicas.test_entradas_invalidas) ... ok
+test_java_vectores_y_colas_numericas (test_practica.PruebasMatematicas.test_java_vectores_y_colas_numericas) ... ok
+test_ks_ambos_lados_del_salto (test_practica.PruebasMatematicas.test_ks_ambos_lados_del_salto) ... ok
+test_limitaciones_ciclo_uniforme_pero_dependiente (test_practica.PruebasMatematicas.test_limitaciones_ciclo_uniforme_pero_dependiente) ... ok
+test_pi_vector_manual (test_practica.PruebasMatematicas.test_pi_vector_manual) ... ok
+test_vector_lcg_conocido_y_reinicio (test_practica.PruebasMatematicas.test_vector_lcg_conocido_y_reinicio) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.595s
+
+OK

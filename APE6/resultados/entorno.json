@@ -1,0 +1,37 @@
+{
+  "fecha_utc": "2026-11-06T14:06:04.121796+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "plataforma": "Linux-7.1.4-1-g14-x86_64-with-glibc2.44",
+  "procesador": "",
+  "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)",
+  "dependencias": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1"
+  },
+  "configuracion_sha256": "87966dd0dd272b214235d70b57638bb13680c5faf90e934acbc0f37b2d298781",
+  "codigo_sha256": {
+    "python/ape6/__init__.py": "295cb4338492ebbfb14e11d88f932233a9ffb359b0ec44de6797a5ffc8ae544c",
+    "python/ape6/cli.py": "3aff03abe4fab3339f8c939ff68e4ff306f985a5264f5edbc168066cd380b797",
+    "python/ape6/experimento.py": "2652a6b6a140b71984e3dc0c5af82ce4cc216bf9d50b691d59a353bdd358f717",
+    "python/ape6/generadores.py": "20d5e047d1e1c96e4ee959c26767a7ba01e860a574135370de5b181559dbf70e",
+    "python/ape6/graficos.py": "2d2e451e6bc0ba6a7ea1e1e6a58b4e6088142bf02e85e9ef6bbd4f53d053de1a",
+    "python/ape6/modelos.py": "52789a60f1d6805ef8ca832880272e5dc242eff77df4c294cd2ca229afbc61e8",
+    "python/ape6/montecarlo.py": "87a221163044f08a87118bfd6b1d65d5c56a05195c9e5f708caae6ddcba29c69",
+    "python/ape6/persistencia.py": "6a47a36f35f4c30f7913f91a444eb7bd9d07e0562a64561183d32711ccc6b389",
+    "python/ape6/pruebas.py": "c780a471ed94ae2cc495e47e3a0ec3ab95ffbfe57943451a8b5fd798318a925b",
+    "java/src/ape6/ChiCuadrado.java": "904edfd3465b5a5fcdb12b9a2c00b41b0d2197e3ecdae75e77fdc9fd91ebebf2",
+    "java/src/ape6/Distribuciones.java": "fc1d1d5a39ebb64a9f12ce3e14cf87028f6d115611c9fa021103e1174d96d56b",
+    "java/src/ape6/GeneradorLCG.java": "7ef8f3e16492e257fd2f916c95581b596c021d2ef9cba456adc0a28f070b947c",
+    "java/src/ape6/KolmogorovSmirnov.java": "b9e104f87063f4961835952bb610d569c1cfc82e488cf0a99aa3a4ad00949353",
+    "java/src/ape6/Main.java": "1393c1d0a568eb13d69423b57f10c40f004f3cb22e31e25a06892a6cd0cb1022",
+    "java/src/ape6/MonteCarlo.java": "252d83ec0d303ff3eb9ef4284628797ac5ea7355231d5375acfb5975dd9fedce",
+    "java/src/ape6/ParametrosLCG.java": "90e003badcce6b251e1cc113297216891b9dd21df99a27c6d5672d20cf862323",
+    "java/src/ape6/PruebaUniformidad.java": "3af3003373e961ea9839125e1a806e607e91301b66e99cc5ca5beac5fc3bbab6",
+    "java/src/ape6/ResultadoPrueba.java": "42b82c5e1e629f4cb1b060eb18a948f91ba46a5ebd1a27857cdadc3a8b9ab385",
+    "python/ejecutar.py": "33c4a2aaa387a4089e8dab887acf35dad48a8df1a9cf9bd7d1e959e5794d9b07"
+  },
+  "tiempos": "Mediana de generación LCG y conteo; excluye compilación, arranque, pruebas, gráficos y archivos.",
+  "ks": "p asintótico bilateral bajo referencia continua iid; no certifica independencia del LCG."
+}

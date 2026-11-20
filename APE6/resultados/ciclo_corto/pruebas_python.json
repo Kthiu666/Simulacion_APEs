@@ -1,0 +1,43 @@
+[
+  {
+    "prueba": "chi2",
+    "estadistico": 0.0,
+    "p": 1.0,
+    "decision": "No se rechaza H0",
+    "gl": 9,
+    "observadas": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "esperada": 1000.0,
+    "contribuciones": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "prueba": "ks",
+    "estadistico": 0.010000000000000009,
+    "p": 0.26999967167735356,
+    "decision": "No se rechaza H0",
+    "d_mas": 0.010000000000000009,
+    "d_menos": 0.0,
+    "metodo_p": "asintotico bilateral"
+  }
+]

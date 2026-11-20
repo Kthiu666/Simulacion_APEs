@@ -1,0 +1,74 @@
+[
+  {
+    "configuracion": "referencia",
+    "n": 10000,
+    "prueba": "chi2",
+    "estadistico_python": 9.758000000000001,
+    "estadistico_java": 9.758000000000001,
+    "p_python": 0.37042949764030597,
+    "p_java": 0.37042949764030564,
+    "decision": "No se rechaza H0",
+    "estados_distintos": 10000,
+    "secuencias_iguales": true
+  },
+  {
+    "configuracion": "referencia",
+    "n": 10000,
+    "prueba": "ks",
+    "estadistico_python": 0.012506133062019975,
+    "estadistico_java": 0.012506133062019975,
+    "p_python": 0.08759738372947337,
+    "p_java": 0.08759738372947337,
+    "decision": "No se rechaza H0",
+    "estados_distintos": 10000,
+    "secuencias_iguales": true
+  },
+  {
+    "configuracion": "ciclo_corto",
+    "n": 10000,
+    "prueba": "chi2",
+    "estadistico_python": 0.0,
+    "estadistico_java": 0.0,
+    "p_python": 1.0,
+    "p_java": 1.0,
+    "decision": "No se rechaza H0",
+    "estados_distintos": 100,
+    "secuencias_iguales": true
+  },
+  {
+    "configuracion": "ciclo_corto",
+    "n": 10000,
+    "prueba": "ks",
+    "estadistico_python": 0.010000000000000009,
+    "estadistico_java": 0.010000000000000009,
+    "p_python": 0.26999967167735356,
+    "p_java": 0.2699996716773535,
+    "decision": "No se rechaza H0",
+    "estados_distintos": 100,
+    "secuencias_iguales": true
+  },
+  {
+    "configuracion": "colapsado",
+    "n": 10000,
+    "prueba": "chi2",
+    "estadistico_python": 89960.00600000001,
+    "estadistico_java": 89960.00600000001,
+    "p_python": 0.0,
+    "p_java": 0.0,
+    "decision": "Se rechaza H0",
+    "estados_distintos": 4,
+    "secuencias_iguales": true
+  },
+  {
+    "configuracion": "colapsado",
+    "n": 10000,
+    "prueba": "ks",
+    "estadistico_python": 0.9997,
+    "estadistico_java": 0.9997,
+    "p_python": 0.0,
+    "p_java": 0.0,
+    "decision": "Se rechaza H0",
+    "estados_distintos": 4,
+    "secuencias_iguales": true
+  }
+]

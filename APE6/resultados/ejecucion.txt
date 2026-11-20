@@ -1,0 +1,9 @@
+referencia: 10000 estados y valores idénticos; frecuencias, estadísticos y decisiones coinciden.
+  chi2: estadístico=9.758, p=0.3704294976; No se rechaza H0
+  ks: estadístico=0.01250613306, p=0.08759738373; No se rechaza H0
+ciclo_corto: 10000 estados y valores idénticos; frecuencias, estadísticos y decisiones coinciden.
+  chi2: estadístico=0, p=1; No se rechaza H0
+  ks: estadístico=0.01, p=0.2699996717; No se rechaza H0
+colapsado: 10000 estados y valores idénticos; frecuencias, estadísticos y decisiones coinciden.
+  chi2: estadístico=89960.006, p=0; Se rechaza H0
+  ks: estadístico=0.9997, p=0; Se rechaza H0
