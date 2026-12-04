@@ -1,0 +1,4 @@
+Candidatos,Aceptados,Rechazados,Eficiencia (%),Eficiencia teórica (%),Error absoluto (pp),Media muestra,Media teórica,Varianza muestra,Varianza teórica,p-valor KS
+1000,320,680,32.0,33.33,1.33,0.767,0.75,0.0313,0.0375,0.1899
+5000,1573,3427,31.46,33.33,1.87,0.7453,0.75,0.0379,0.0375,0.5527
+10000,3402,6598,34.02,33.33,0.69,0.7535,0.75,0.0362,0.0375,0.6311
