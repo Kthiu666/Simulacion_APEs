@@ -1,0 +1,4 @@
+lambda,media_teorica,media_experimental,varianza_teorica,varianza_experimental
+0.5,2.0,1.9877,4.0,4.0651
+1.0,1.0,0.9939,1.0,1.0163
+2.0,0.5,0.4969,0.25,0.2541
