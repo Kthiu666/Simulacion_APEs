@@ -17,6 +17,9 @@ se detalla en la sección de comprobaciones.
 | [APE 4](APE4/README.md) | Modelo SIR por agentes: escenarios y comparación entre Python y NetLogo | Python, SimPy, NumPy, Matplotlib, NetLogo | Consola, gráficas, CSV e interfaz NetLogo |
 | [APE 6](APE6/README.md) | Validación de generadores LCG: Chi-cuadrado, Kolmogorov-Smirnov y Monte Carlo en Python y Java | Python, NumPy, SciPy, Matplotlib, pandas, Java | Consola, CSV, JSON y PNG |
 | [APE 7](APE7/README.md) | Estimación de π por Monte Carlo: implementaciones equivalentes en Python y Java | Python, Java | Consola, CSV y gráficas PNG |
+| [APE 8](APE8/README.md) | Transformada inversa: generación de uniformes y distribución exponencial | Python, NumPy, pandas, Matplotlib, Java | Consola, CSV y gráficas PNG |
+| [APE 9](APE9/README.md) | Aceptación-rechazo de Von Neumann: distribuciones f(x)=2x y f(x)=3x² | Python, NumPy, SciPy, pandas, Matplotlib, Java, Jupyter | Consola, CSV, gráficas PNG y notebook |
+| [APE 10](APE10/README.md) | Análisis y generación de nueve distribuciones de probabilidad (LCG) | Python, Matplotlib, Java | Consola, CSV y gráficas PNG |
 
 ## Estructura del repositorio
 
@@ -67,15 +70,41 @@ Simulacion_APEs/
 │   ├── resultados/    <- CSV, JSON y PNG de las tres configuraciones
 │   ├── .gitignore
 │   └── README.md      <- documentación completa de la práctica
-└── APE7/              <- práctica 7: estimación de π con Monte Carlo
-    ├── python/        <- generador, simulación, experimento y CLI
-    ├── java/          <- implementación equivalente
-    ├── scripts/       <- ejecutor de la práctica
-    ├── tests/         <- verificaciones automatizadas
-    ├── resultados/    <- CSV, secuencias, tiempos y registros
-    ├── docs/figuras/  <- gráficas estáticas
+├── APE7/              <- práctica 7: estimación de π con Monte Carlo
+│   ├── python/        <- generador, simulación, experimento y CLI
+│   ├── java/          <- implementación equivalente
+│   ├── scripts/       <- ejecutor de la práctica
+│   ├── tests/         <- verificaciones automatizadas
+│   ├── resultados/    <- CSV, secuencias, tiempos y registros
+│   ├── docs/figuras/  <- gráficas estáticas
+│   ├── requirements.txt
+│   ├── requirements-lock.txt
+│   ├── .gitignore
+│   └── README.md      <- documentación completa de la práctica
+├── APE8/              <- práctica 8: transformada inversa (uniformes y exponencial)
+│   ├── python/        <- configuración, generador, transformada, estadística y vistas
+│   ├── java/          <- clases equivalentes en Java
+│   ├── resultados/    <- CSV y PNG de las ejecuciones
+│   ├── requirements.txt
+│   ├── ejecutar.sh / ejecutar.bat
+│   ├── .gitignore
+│   └── README.md      <- documentación completa de la práctica
+├── APE9/              <- práctica 9: aceptación-rechazo de Von Neumann
+│   ├── python/        <- dominio, servicios, vistas y configuración
+│   ├── java/          <- clases equivalentes en Java
+│   ├── practica09.ipynb <- versión autocontenida para Jupyter / Colab
+│   ├── resultados/    <- CSV y PNG de las ejecuciones
+│   ├── requirements.txt
+│   ├── ejecutar.sh
+│   ├── .gitignore
+│   └── README.md      <- documentación completa de la práctica
+└── APE10/             <- práctica 10: generación de nueve distribuciones
+    ├── python/        <- modelo, vista y controlador
+    ├── java/          <- fuente del programa equivalente en Java
+    ├── resultados/    <- CSV de medidas, histogramas y convergencia
+    ├── graficas/      <- PNG de las distribuciones y la convergencia
     ├── requirements.txt
-    ├── requirements-lock.txt
+    ├── ejecutar.sh
     ├── .gitignore
     └── README.md      <- documentación completa de la práctica
 ```
@@ -84,10 +113,10 @@ Simulacion_APEs/
 
 * Python con soporte para las versiones del `requirements.txt` de cada APE.
   Los entornos locales usados en la comprobación son **Python 3.14.7** para
-  APE 1, 2 y 3, **Python 3.12.14** para APE 6 y **Python 3.12.15** para APE 4
-  y APE 7.
+  APE 1, 2, 3, 8, 9 y 10, **Python 3.12.14** para APE 6 y **Python 3.12.15**
+  para APE 4 y APE 7.
 * `pip` y el módulo `venv` disponibles en el intérprete elegido.
-* **JDK 17 o superior**, con `java` y `javac` en PATH, para APE 6 y APE 7.
+* **JDK 17 o superior**, con `java` y `javac` en PATH, para APE 6, 7, 8, 9 y 10.
 * **NetLogo 7.0.4 o compatible** para abrir y ejecutar el modelo nativo de APE 4.
 
 Cada APE tiene su propio `requirements.txt`. Utiliza un entorno virtual
@@ -96,7 +125,8 @@ independiente para evitar conflictos entre las versiones de sus dependencias.
 ## Instalación por práctica
 
 Desde la raíz del repositorio, entra en la carpeta que quieras preparar
-(`APE1`, `APE2`, `APE3`, `APE4`, `APE6` o `APE7`). Por ejemplo:
+(`APE1`, `APE2`, `APE3`, `APE4`, `APE6`, `APE7`, `APE8`, `APE9` o `APE10`).
+Por ejemplo:
 
 ```bash
 cd APE3
@@ -255,10 +285,52 @@ También se pueden ejecutar por separado `python3 python/main.py` y
 `javac -encoding UTF-8 -d build java/*.java`. Consulta el
 [README de APE 7](APE7/README.md) para las opciones de cada programa.
 
+### APE 8 — Transformada inversa
+
+```bash
+./ejecutar.sh
+```
+
+Ejecuta primero Python y luego Java; ambos generan los CSV y los PNG en
+`APE8/resultados/`. Para ejecutarlos por separado:
+
+```bash
+cd python && python main.py
+cd ../java && javac *.java && java Main
+```
+
+Consulta el [README de APE 8](APE8/README.md) para el método y las preguntas
+de control.
+
+### APE 9 — Aceptación-rechazo de Von Neumann
+
+```bash
+./ejecutar.sh
+```
+
+Ejecuta la versión Python (tablas, gráficas y prueba de Kolmogorov-Smirnov) y
+la versión Java; los resultados quedan en `APE9/resultados/`. La versión
+autocontenida está en `APE9/practica09.ipynb` y se puede abrir con Jupyter o
+subir a Google Colab. Consulta el [README de APE 9](APE9/README.md) para el
+método y los casos `f(x)=2x` y `f(x)=3x²`.
+
+### APE 10 — Generación de nueve distribuciones
+
+```bash
+./ejecutar.sh
+```
+
+Compila y ejecuta Java, y después Python; Python compara sus medidas e
+histogramas con los de Java y genera las gráficas en `APE10/graficas/`. Los CSV
+quedan en `APE10/resultados/`. Los parámetros de cada distribución se cambian en
+`APE10/python/modelo/parametros.py` y `APE10/java/src/modelo/Parametros.java`.
+Consulta el [README de APE 10](APE10/README.md) para el detalle de cada método.
+
 ## Pruebas y estado de verificación
 
-Comprobación local del **26 de octubre de 2026** para APE 1-4 y del
-**20 de noviembre de 2026** para APE 6 y APE 7:
+Comprobación local del **26 de octubre de 2026** para APE 1-4, del
+**20 de noviembre de 2026** para APE 6 y APE 7, y del **3 de diciembre de 2026**
+para APE 8, APE 9 y APE 10:
 
 | APE | Resultado comprobado | Pruebas automatizadas |
 |---|---|---|
@@ -268,6 +340,9 @@ Comprobación local del **26 de octubre de 2026** para APE 1-4 y del
 | APE 4 | Motor Python y gráficas de los tres escenarios comprobados | 32 pruebas aprobadas; ejecución nativa en NetLogo pendiente de verificar en esta revisión |
 | APE 6 | Tres configuraciones con estados, frecuencias, estadísticos y decisiones idénticos entre Python y Java; estimación de π verificada | 8 pruebas aprobadas |
 | APE 7 | 20 estados, conteos, π y errores coincidentes entre Python y Java en los cuatro tamaños | 4 pruebas aprobadas |
+| APE 8 | Python y Java compilan y ejecutan; los CSV generados coinciden con los guardados para la semilla 42 | No tiene suite automatizada; se comprobó la ejecución completa |
+| APE 9 | Python y Java compilan y ejecutan; las tablas se reproducen con la semilla configurada y la validación KS se ejecuta | No tiene suite automatizada; se comprobó la ejecución completa |
+| APE 10 | Java y Python generan las nueve distribuciones y la comparación reporta coincidencia en medidas, varianza e histogramas | No tiene suite automatizada; se comprobó la ejecución completa |
 
 Para repetir las suites disponibles, desde la carpeta indicada y con su
 entorno activado:
