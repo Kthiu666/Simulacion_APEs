@@ -1,0 +1,11 @@
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Java compilado
+java/build/
+*.class
