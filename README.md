@@ -1,11 +1,45 @@
-# Simulación — Prácticas APE
+# Simulación — e-Portafolio de Prácticas APE
 
-Repositorio de las prácticas de la asignatura **Simulación** de la Carrera de
+Repositorio público de las prácticas de la asignatura **Simulación** de la Carrera de
 **Computación** — Universidad Nacional de Loja.
 
-Cada práctica (APE) se organiza en una carpeta independiente con su código,
-dependencias y documentación propia. La disponibilidad de pruebas automatizadas
-se detalla en la sección de comprobaciones.
+| | |
+|---|---|
+| **Estudiante** | Katheryn M. Contento M. |
+| **Docente** | Ing. José O. Guamán Q. |
+| **Ciclo** | Quinto |
+| **Repositorio** | https://github.com/Kthiu666/Simulacion_APEs (visibilidad pública) |
+
+Este repositorio constituye el **e-portafolio** de la asignatura: reúne las diez
+prácticas (APE 1 a APE 10), finalizadas y publicadas. Cada práctica se organiza en
+una carpeta independiente con su código, dependencias, resultados y `README.md`
+propio. Todas cuentan con pruebas automatizadas o con un ejecutor que verifica
+sus resultados (ver [Pruebas y estado de verificación](#pruebas-y-estado-de-verificación)).
+
+## Comprobación rápida de cualquier APE
+
+1. Clonar el repositorio y entrar en la carpeta de la práctica:
+
+   ```bash
+   git clone https://github.com/Kthiu666/Simulacion_APEs.git
+   cd Simulacion_APEs/APE5        # o cualquier APEn
+   ```
+
+2. Crear el entorno e instalar dependencias (ver [Instalación por práctica](#instalación-por-práctica)).
+3. Ejecutar el comando indicado en la tabla siguiente.
+
+| APE | Comando de ejecución (desde `APEn/`) | Pruebas / verificación |
+|---|---|---|
+| APE 1 | `python main.py` | `python -m unittest discover -s tests -v` |
+| APE 2 | `python comparacion.py` y `python experimentos.py` | `python -m unittest discover -s tests -v` |
+| APE 3 | `python -m streamlit run app.py` | `python -m unittest discover -s tests -v` |
+| APE 4 | `python main.py --escenario normal` o `python escenarios.py` | `python -m unittest discover -s pruebas -v` |
+| APE 5 | `./ejecutar.sh` o `python python/main.py` | `python -m unittest discover -s tests -v` |
+| APE 6 | `python python/ejecutar.py` | `python -m unittest discover -s python/tests -t python -v` |
+| APE 7 | `python3 scripts/ejecutar.py` | `python3 tests/verificar.py` |
+| APE 8 | `./ejecutar.sh` | Ejecución completa Python + Java |
+| APE 9 | `./ejecutar.sh` | Ejecución completa Python + Java (incluye prueba KS) |
+| APE 10 | `python3 python/main.py` | Ejecución completa con comparación teórica |
 
 ## Prácticas incluidas
 
@@ -20,7 +54,7 @@ se detalla en la sección de comprobaciones.
 | [APE 7](APE7/README.md) | Estimación de π por Monte Carlo: implementaciones equivalentes en Python y Java | Python, Java | Consola, CSV y gráficas PNG |
 | [APE 8](APE8/README.md) | Transformada inversa: generación de uniformes y distribución exponencial | Python, NumPy, pandas, Matplotlib, Java | Consola, CSV y gráficas PNG |
 | [APE 9](APE9/README.md) | Aceptación-rechazo de Von Neumann: distribuciones f(x)=2x y f(x)=3x² | Python, NumPy, SciPy, pandas, Matplotlib, Java, Jupyter | Consola, CSV, gráficas PNG y notebook |
-| [APE 10](APE10/README.md) | Análisis y generación de nueve distribuciones de probabilidad (LCG) | Python, Matplotlib, Java | Consola, CSV y gráficas PNG |
+| [APE 10](APE10/README.md) | Análisis y generación de nueve distribuciones de probabilidad (LCG) | Python, Matplotlib | Consola, CSV y gráficas PNG |
 
 ## Estructura del repositorio
 
@@ -32,7 +66,7 @@ Simulacion_APEs/
 │   ├── main.py        <- punto de entrada
 │   ├── config/        <- parámetros y umbrales
 │   ├── src/           <- dominio, estrategias, servicios y vistas
-│   ├── tests/         <- archivo de pruebas actualmente vacío
+│   ├── tests/         <- pruebas unittest del modelo y la clasificación
 │   ├── requirements.txt
 │   └── README.md      <- documentación completa de la práctica
 ├── APE2/              <- práctica 2: modelos de crecimiento poblacional
@@ -40,7 +74,9 @@ Simulacion_APEs/
 │   ├── comparacion.py <- gráfica comparativa y CSV
 │   ├── experimentos.py<- sensibilidad de r, sigma y dt
 │   ├── resultados/    <- PNG y CSV de las ejecuciones
+│   ├── tests/         <- pruebas unittest de los cuatro modelos
 │   ├── requirements.txt
+│   ├── .gitignore
 │   └── README.md      <- documentación completa de la práctica
 ├── APE3/              <- práctica 3: cola M/M/1
 │   ├── app.py         <- punto de entrada
@@ -111,11 +147,9 @@ Simulacion_APEs/
 │   └── README.md      <- documentación completa de la práctica
 └── APE10/             <- práctica 10: generación de nueve distribuciones
     ├── python/        <- modelo, vista y controlador
-    ├── java/          <- fuente del programa equivalente en Java
     ├── resultados/    <- CSV de medidas, histogramas y convergencia
-    ├── graficas/      <- PNG de las distribuciones y la convergencia
+    ├── graficas/      <- PNG de las distribuciones, convergencia y diseño arquitectónico
     ├── requirements.txt
-    ├── ejecutar.sh
     ├── .gitignore
     └── README.md      <- documentación completa de la práctica
 ```
@@ -127,7 +161,7 @@ Simulacion_APEs/
   APE 1, 2, 3, 5, 8, 9 y 10, **Python 3.12.14** para APE 6 y **Python 3.12.15**
   para APE 4 y APE 7.
 * `pip` y el módulo `venv` disponibles en el intérprete elegido.
-* **JDK 17 o superior**, con `java` y `javac` en PATH, para APE 5, 6, 7, 8, 9 y 10.
+* **JDK 17 o superior**, con `java` y `javac` en PATH, para APE 5, 6, 7, 8 y 9.
 * **NetLogo 7.0.4 o compatible** para abrir y ejecutar el modelo nativo de APE 4.
 
 Cada APE tiene su propio `requirements.txt`. Utiliza un entorno virtual
@@ -164,7 +198,7 @@ python -m pip install -r requirements.txt
 ```
 
 Si ya tienes un entorno preparado, actívalo sin recrearlo. En este equipo,
-APE 2 usa la carpeta `venv` (`source venv/bin/activate` en Linux / macOS o
+APE 2 y APE 10 usan la carpeta `venv` (`source venv/bin/activate` en Linux / macOS o
 `.\venv\Scripts\Activate.ps1` en PowerShell); los demás usan `.venv`.
 Al cambiar de práctica, ejecuta `deactivate`, entra en su carpeta y activa
 el entorno correspondiente. APE 6 instala sus dependencias desde
@@ -349,50 +383,46 @@ método y los casos `f(x)=2x` y `f(x)=3x²`.
 ### APE 10 — Generación de nueve distribuciones
 
 ```bash
-./ejecutar.sh
+python3 python/main.py
 ```
 
-Compila y ejecuta Java, y después Python; Python compara sus medidas e
-histogramas con los de Java y genera las gráficas en `APE10/graficas/`. Los CSV
-quedan en `APE10/resultados/`. Los parámetros de cada distribución se cambian en
-`APE10/python/modelo/parametros.py` y `APE10/java/src/modelo/Parametros.java`.
+Genera 10 000 valores de cada una de las nueve distribuciones a partir de un LCG
+propio (semilla 12345), compara media y varianza con los valores teóricos, estudia
+la convergencia con el tamaño de muestra y guarda las gráficas en `APE10/graficas/`
+y los CSV en `APE10/resultados/`. Al final abre las 11 gráficas; el programa termina
+al cerrarlas. Los parámetros se cambian en `APE10/python/modelo/parametros.py`.
 Consulta el [README de APE 10](APE10/README.md) para el detalle de cada método.
 
 ## Pruebas y estado de verificación
 
-Comprobación local del **26 de octubre de 2026** para APE 1-4, del
-**20 de noviembre de 2026** para APE 6 y APE 7, del **3 de diciembre de 2026**
-para APE 8, APE 9 y APE 10, y del **29 de diciembre de 2026** para APE 5:
+Comprobación integral local del **29 de diciembre de 2026** sobre las diez prácticas
+del repositorio (APE 1 a APE 10), verificando su ejecución completa y las suites
+automatizadas disponibles (**92 pruebas aprobadas** en total):
 
 | APE | Resultado comprobado | Pruebas automatizadas |
 |---|---|---|
-| APE 1 | Ejecución completa de `main.py`: tablas y gráfica PNG generadas | `tests/test_simulator.py` está vacío; no hay pruebas ejecutables |
-| APE 2 | Comparación de los cuatro modelos: valores finales, CSV y gráfica generados | No tiene una suite automatizada; se comprobó la ejecución de la comparación |
+| APE 1 | Ejecución completa de `main.py`: tablas y gráfica PNG generadas | 10 pruebas aprobadas |
+| APE 2 | Ejecución completa de `comparacion.py` y `experimentos.py`: CSV y gráficas generados | 6 pruebas aprobadas |
 | APE 3 | La interfaz carga y el botón de simulación funciona mediante AppTest de Streamlit | 20 pruebas aprobadas |
-| APE 4 | Motor Python y gráficas de los tres escenarios comprobados | 32 pruebas aprobadas; ejecución nativa en NetLogo pendiente de verificar en esta revisión |
+| APE 4 | Motor Python (`escenarios.py`) y gráficas de los tres escenarios comprobados | 32 pruebas aprobadas; ejecución nativa en NetLogo requiere abrir el archivo `.nlogox` |
 | APE 5 | Secuencias de 10 000 valores con semillas `12345` y `54321` idénticas entre Python y Java (`0.00e+00`), análisis de período y cuatro gráficas PNG generadas | 12 pruebas aprobadas |
 | APE 6 | Tres configuraciones con estados, frecuencias, estadísticos y decisiones idénticos entre Python y Java; estimación de π verificada | 8 pruebas aprobadas |
 | APE 7 | 20 estados, conteos, π y errores coincidentes entre Python y Java en los cuatro tamaños | 4 pruebas aprobadas |
-| APE 8 | Python y Java compilan y ejecutan; los CSV generados coinciden con los guardados para la semilla 42 | No tiene suite automatizada; se comprobó la ejecución completa |
-| APE 9 | Python y Java compilan y ejecutan; las tablas se reproducen con la semilla configurada y la validación KS se ejecuta | No tiene suite automatizada; se comprobó la ejecución completa |
-| APE 10 | Java y Python generan las nueve distribuciones y la comparación reporta coincidencia en medidas, varianza e histogramas | No tiene suite automatizada; se comprobó la ejecución completa |
+| APE 8 | Python y Java compilan y ejecutan; los CSV y PNG generados coinciden con la semilla 42 | Verificación mediante ejecución completa Python + Java |
+| APE 9 | Python y Java compilan y ejecutan; las tablas, gráficas y prueba KS se reproducen sin errores | Verificación mediante ejecución completa Python + Java |
+| APE 10 | Python genera las nueve distribuciones (10 000 valores cada una), sus medidas, convergencia y 11 gráficas PNG | Verificación mediante ejecución completa y contraste teórico |
 
 Para repetir las suites disponibles, desde la carpeta indicada y con su
 entorno activado:
 
 ```bash
-# Desde APE3/
+# Desde APE1/, APE2/, APE3/ o APE5/
 python -m unittest discover -s tests -v
 ```
 
 ```bash
 # Desde APE4/
 python -m unittest discover -s pruebas -v
-```
-
-```bash
-# Desde APE5/
-python -m unittest discover -s tests -v
 ```
 
 ```bash
@@ -406,9 +436,10 @@ python3 tests/verificar.py
 ```
 
 Estas comprobaciones terminaron y no dejaron aplicaciones abiertas. Un resultado
-verificado no significa que el proyecto siga ejecutándose: APE 1, 2, 5, 6 y 7 y el
-motor Python de APE 4 terminan al generar sus salidas; el dashboard de APE 3
-requiere mantener Streamlit activo y la interfaz de APE 4 requiere abrir NetLogo.
+verificado no significa que el proyecto siga ejecutándose: APE 1, 2, 5, 6, 7, 8 y 9
+y el motor Python de APE 4 terminan al generar sus salidas; APE 10 termina al cerrar
+sus gráficas; el dashboard de APE 3 requiere mantener Streamlit activo y la interfaz
+de APE 4 requiere abrir NetLogo.
 
 ## Convenciones para nuevas prácticas
 
@@ -428,9 +459,10 @@ Al agregar una nueva APE:
 ## Asignatura
 
 - **Asignatura:** Simulación
-- **Carrera:** Computación
+- **Carrera:** Computación — Universidad Nacional de Loja
 - **Ciclo:** Quinto
 - **Docente:** Ing. José O. Guamán Q.
+- **Estudiante:** Katheryn M. Contento M.
 
 ## Declaración del uso de inteligencia artificial
 
