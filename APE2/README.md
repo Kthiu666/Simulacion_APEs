@@ -5,9 +5,15 @@ aplicados al crecimiento poblacional.
 
 ## Requisitos
 
-- Python 3.x con el entorno virtual incluido en `venv/`
-- Librerías: numpy, pandas, matplotlib, scipy (ver `requirements.txt`; no se
-  instalan paquetes nuevos)
+- Python 3.10 o superior (verificado con Python 3.14.7).
+- Librerías: numpy, pandas, matplotlib, scipy (versiones fijadas en
+  `requirements.txt`).
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ## Estructura
 
@@ -17,6 +23,7 @@ aplicados al crecimiento poblacional.
 | `comparacion.py` | Gráfica comparativa de los 4 modelos + datos reales |
 | `experimentos.py` | Sensibilidad de los parámetros r, sigma y dt |
 | `resultados/` | PNG de las gráficas y `comparacion.csv` |
+| `tests/test_modelos.py` | Pruebas unitarias de los 4 modelos y de `estimar_r` |
 
 ## Parámetros
 
@@ -42,6 +49,9 @@ python comparacion.py --mostrar
 # Experimentos de sensibilidad (r, sigma, dt)
 python experimentos.py
 python experimentos.py --mostrar
+
+# Pruebas automatizadas (6 pruebas)
+python -m unittest discover -s tests -v
 ```
 
 ## Modelos (fórmulas de la guía)
