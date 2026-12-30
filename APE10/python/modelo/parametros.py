@@ -1,6 +1,5 @@
 # Aquí están TODOS los valores que se pueden cambiar en el programa Python.
 # Cubre la Actividad 1 (parámetros y semilla fija) y la Actividad 5 (para qué sirve cada distribución).
-# Si se cambia algo, hay que poner el mismo valor en java/src/modelo/Parametros.java.
 
 # ---------------------------------------------------------------- Ejecución
 
@@ -84,10 +83,6 @@ def validar():
         errores.append(f"LCG_C debe ser un entero mayor o igual que 0 (ahora es {LCG_C!r}).")
     if not (es_entero(LCG_M) and LCG_M >= 2):
         errores.append(f"LCG_M debe ser un entero mayor o igual que 2 (ahora es {LCG_M!r}).")
-    # En Java el cálculo a·x + c se guarda en un long, que llega hasta 2^63 - 1.
-    # Como x siempre es menor que m, basta con que a·m + c no pase de ese límite.
-    if not LCG_A * LCG_M + LCG_C < 2 ** 63:
-        errores.append("LCG_A · LCG_M + LCG_C debe ser menor que 2^63 (si no, Java se desborda).")
     if not (es_entero(INTERVALOS) and 1 <= INTERVALOS <= 1000):
         errores.append(f"INTERVALOS debe ser un entero entre 1 y 1000 (ahora es {INTERVALOS!r}).")
     if not (es_entero(REPETICIONES) and REPETICIONES >= 1):
@@ -98,7 +93,7 @@ def validar():
                            f"(hay un {tamano!r}).")
     # Reglas de las nueve distribuciones.
     # El tope de 20 en Beta, Erlang y Gamma es porque con valores más grandes las potencias y la función
-    # gamma dan números enormes, y la gamma de Java (que se integra hasta t = 60) deja de ser exacta.
+    # gamma dan números enormes.
     if not UNIFORME_A < UNIFORME_B:
         errores.append("Uniforme: se necesita a < b.")
     if not (BETA_ALFA > 1 and BETA_BETA > 1 and BETA_ALFA + BETA_BETA <= 20):

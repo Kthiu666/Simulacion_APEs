@@ -1,5 +1,5 @@
 # Todo lo que el programa Python escribe en la terminal.
-# Muestra las tablas de las Actividades 1, 2 y 4 y la comparación con Java.
+# Muestra las tablas de las Actividades 1, 2 y 4.
 
 
 class Consola:
@@ -55,27 +55,6 @@ class Consola:
             print(f"{nombre:<13}" + "".join(f"{f.error_var:>12.3f}" for f in propias))
         print()
 
-    # Imprime si Python y Java obtuvieron lo mismo en cada distribución
-    def mostrar_comparacion_java(self, filas):
-        print("=== Comparación con Java ===")
-        print(f"{'Distribución':<14}{'Mismos conteos':>16}{'Media y varianza':>18}{'Histograma':>12}")
-        for nombre, conteos, medidas, histograma in filas:
-            print(f"{nombre:<14}{si_no(conteos):>16}{si_no(medidas):>18}{si_no(histograma):>12}")
-        print()
-
-    # Avisa que no se puede comparar porque faltan los archivos de Java
-    def mostrar_sin_java(self):
-        print("No se encontraron los archivos de Java en 'resultados/' (o no se pudieron leer).")
-        print("Ejecuta primero el programa Java para poder compararlo.")
-        print()
-
     # Imprime un mensaje suelto
     def mostrar_mensaje(self, texto):
         print(texto)
-
-
-# Devuelve "sí" o "no" según el valor
-def si_no(valor):
-    if valor:
-        return "sí"
-    return "no"

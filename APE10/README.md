@@ -7,11 +7,11 @@ Exponencial, Gamma, Poisson, Johnson SU y Normal) a partir de un generador congr
 con semilla fija 12345. Para cada una se calculan media, varianza y desviación estándar, se comparan con
 los valores teóricos, se grafica el histograma con su densidad (o masa) teórica y se registra la tasa de
 aceptación de las que usan aceptación-rechazo. También se estudia cómo baja el error al crecer la muestra.
-El mismo experimento está en Java y en Python, y Python revisa que los dos den lo mismo.
+Todo el programa está hecho en Python.
 
 ## Cómo se ejecuta
 
-Se necesita un JDK (probado con Java 17), Python 3.8 o posterior y Matplotlib:
+Se necesita Python 3.8 o posterior y Matplotlib:
 
 ```bash
 python3 -m venv venv
@@ -19,34 +19,22 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Desde la raíz del proyecto, un solo comando compila y ejecuta Java y después Python:
+Desde la raíz del proyecto:
 
 ```bash
-./ejecutar.sh
-```
-
-Paso a paso (Java va primero porque Python lee sus archivos para comparar):
-
-```bash
-javac -encoding UTF-8 -d java/build $(find java/src -name "*.java")
-java -cp java/build Main
 python3 python/main.py
 ```
 
-Java se ejecuta desde la raíz del proyecto, porque guarda sus archivos en `resultados/`. Al final Python
-abre las 11 gráficas en pantalla; el programa termina al cerrarlas.
+Los resultados se guardan en `resultados/` y `graficas/`. Al final el programa abre las 11 gráficas en
+pantalla y termina al cerrarlas.
 
 ## Dónde están los parámetros
 
-Todo lo que se puede cambiar está en un solo archivo por lenguaje:
-
-- Python: `python/modelo/parametros.py`
-- Java: `java/src/modelo/Parametros.java`
+Todo lo que se puede cambiar está en un solo archivo: `python/modelo/parametros.py`.
 
 Ahí están `N`, `SEMILLA`, `INTERVALOS`, las constantes del generador (`LCG_A`, `LCG_C`, `LCG_M`) y los
-parámetros de las nueve distribuciones con su justificación. El estudio del tamaño de la muestra
-(`TAMANOS_CONVERGENCIA`, `REPETICIONES`) solo existe en Python. Si se cambia un valor hay que cambiarlo
-en los dos lenguajes; si no, la comparación con Java dará "no".
+parámetros de las nueve distribuciones con su justificación, además de los valores del estudio del
+tamaño de la muestra (`TAMANOS_CONVERGENCIA`, `REPETICIONES`).
 
 Antes de empezar, el programa revisa los valores (`validar()`). Si alguno no sirve, dice cuál y termina.
 
@@ -57,7 +45,6 @@ APE10/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
-├── ejecutar.sh
 ├── python/
 │   ├── main.py
 │   ├── modelo/
@@ -67,26 +54,20 @@ APE10/
 │   │   ├── muestra.py          genera N valores y calcula sus medidas
 │   │   ├── estadisticas.py     media, varianza y error relativo
 │   │   ├── histograma.py       conteo por intervalos
-│   │   ├── convergencia.py     efecto del tamaño de la muestra
-│   │   └── comparador.py       lee los CSV de Java y compara
+│   │   └── convergencia.py     efecto del tamaño de la muestra
 │   ├── vista/
 │   │   ├── consola.py          tablas en la terminal
 │   │   ├── archivo_csv.py      archivos CSV
 │   │   └── graficas.py         gráficas
 │   └── controlador/
 │       └── controlador.py      los pasos de la guía, en orden
-├── java/
-│   └── src/
-│       ├── Main.java
-│       ├── modelo/             Parametros, GeneradorLCG, Funciones (Γ), Distribucion, Conteo,
-│       │                       Muestra, Estadisticas, Histograma
-│       ├── vista/              Consola, ArchivoCsv
-│       └── controlador/        Controlador
 ├── resultados/
 └── graficas/
 ```
 
-El flujo en los dos lenguajes es `main → controlador → modelo → vista`.
+El flujo es `main → controlador → modelo → vista`.
+
+![Diseño arquitectónico](graficas/diseno_arquitectonico.png)
 
 ## Cómo se genera cada distribución
 
@@ -109,20 +90,19 @@ tiene su propio 1/M. El Johnson SU usa la misma normal que la Normal, por eso su
 
 ## Archivos que se generan
 
-| Archivo | Lo genera | Contenido |
-|---|---|---|
-| `resultados/medidas_java.csv`, `resultados/medidas_python.csv` | Java, Python | n, candidatos, aceptados, media, varianza y desviación de cada distribución |
-| `resultados/histogramas_java.csv`, `resultados/histogramas_python.csv` | Java, Python | límites y frecuencia de cada intervalo de cada histograma |
-| `resultados/convergencia_python.csv` | Python | error promedio de la media y de la varianza para N = 100, 500, 1000, 5000 y 10 000 (30 repeticiones), y el error esperado de la media |
-| `graficas/distribucion_<nombre>.png` (9) | Python | histograma normalizado (frecuencia relativa en la Poisson), densidad o masa teórica y las medias teórica y experimental |
-| `graficas/tasas_aceptacion.png` | Python | eficiencia experimental frente a la teórica 1/M, con la referencia del 50 % |
-| `graficas/convergencia_tamano.png` | Python | error relativo frente al tamaño de la muestra, en escala logarítmica |
+| Archivo | Contenido |
+|---|---|
+| `resultados/medidas_python.csv` | n, candidatos, aceptados, media, varianza y desviación de cada distribución |
+| `resultados/histogramas_python.csv` | límites y frecuencia de cada intervalo de cada histograma |
+| `resultados/convergencia_python.csv` | error promedio de la media y de la varianza para N = 100, 500, 1000, 5000 y 10 000 (30 repeticiones), y el error esperado de la media |
+| `graficas/distribucion_<nombre>.png` (9) | histograma normalizado (frecuencia relativa en la Poisson), densidad o masa teórica y las medias teórica y experimental |
+| `graficas/tasas_aceptacion.png` | eficiencia experimental frente a la teórica 1/M, con la referencia del 50 % |
+| `graficas/convergencia_tamano.png` | error relativo frente al tamaño de la muestra, en escala logarítmica |
 
 ## Observaciones
 
-- Cada distribución empieza con un generador nuevo y la misma semilla, así que los resultados se pueden
-  repetir y Java y Python obtienen exactamente los mismos números.
+- Cada distribución empieza con un generador nuevo y la misma semilla, así que cada una se puede repetir
+  sola y da los mismos números sin importar el orden en que se generen.
 - La varianza es la poblacional (se divide entre N).
 - En el estudio de convergencia, la repetición r usa la semilla + r · 1 000 003. El error esperado de la
   media se calcula con 0,7979·σ/√N (0,7979 = √(2/π)), una aproximación válida para N grande.
-- Java no tiene función gamma; `Funciones.gamma` la calcula con su integral sumando rectángulos.

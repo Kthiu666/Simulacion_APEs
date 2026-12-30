@@ -2,7 +2,6 @@
 # Se lee de arriba hacia abajo como las Actividades 1 a 4; los valores están en modelo/parametros.py.
 import os
 
-from modelo import comparador
 from modelo import parametros as p
 from modelo.convergencia import estudiar
 from modelo.distribucion import crear_distribuciones
@@ -39,7 +38,7 @@ class Controlador:
         histogramas = []
         for d in distribuciones:
             # Generador nuevo con la misma semilla para cada distribución: así cada una se puede repetir
-            # sola y da lo mismo que en Java, sin importar el orden en que se generen
+            # sola y siempre da los mismos números, sin importar el orden en que se generen
             generador = GeneradorLCG(p.LCG_A, p.LCG_C, p.LCG_M, p.SEMILLA)
             muestra = Muestra(d, p.N, generador)
             muestras.append(muestra)
@@ -57,15 +56,6 @@ class Controlador:
         archivo_csv.guardar_histogramas(os.path.join(CARPETA_RESULTADOS, "histogramas_python.csv"),
                                         muestras, histogramas)
         archivo_csv.guardar_convergencia(os.path.join(CARPETA_RESULTADOS, "convergencia_python.csv"), filas)
-
-        # Comparar con lo que guardó Java (si Java no se ejecutó antes, solo se avisa)
-        filas_medidas = comparador.leer_csv(os.path.join(CARPETA_RESULTADOS, "medidas_java.csv"))
-        filas_histogramas = comparador.leer_csv(os.path.join(CARPETA_RESULTADOS, "histogramas_java.csv"))
-        if filas_medidas is None or filas_histogramas is None:
-            consola.mostrar_sin_java()
-        else:
-            consola.mostrar_comparacion_java(
-                comparador.comparar(muestras, histogramas, filas_medidas, filas_histogramas))
 
         # Actividad 3: una gráfica por distribución, la de tasas de aceptación y la de convergencia
         for i in range(len(muestras)):

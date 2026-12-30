@@ -1,4 +1,4 @@
-# Una muestra de una distribución con sus medidas experimentales (igual que java/src/modelo/Muestra.java).
+# Una muestra de una distribución con sus medidas experimentales.
 # Cubre la Actividad 1 (generar N datos) y la Actividad 2 (media, varianza, desviación y errores).
 import math
 

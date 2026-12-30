@@ -1,4 +1,4 @@
-# Guarda los resultados de Python en archivos CSV, con el mismo formato que usa Java.
+# Guarda los resultados en archivos CSV.
 # Deja por escrito las Actividades 2, 3 y 4: medidas, histogramas y estudio del tamaño de la muestra.
 import os
 
