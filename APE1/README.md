@@ -103,6 +103,20 @@ pip install -r requirements.txt
 # 3. Ejecutar la simulación
 python3 main.py
 ```
+
+La ejecución imprime las tablas de ambos modelos y guarda la gráfica comparativa
+en `grafica_simulacion.png`.
+
+### Pruebas automatizadas
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+`tests/test_simulator.py` contiene 10 pruebas: interpolación de $T_f$ (incluidos
+15 °C y 17 °C), normalización de $H$ y $N$, índices de ambos modelos contrastados
+con las tablas anteriores y umbrales de clasificación.
+
 ## 7. Declaración de Integridad Académica y Uso de Inteligencia Artificial
 
 En cumplimiento con las políticas de honestidad académica de la institución y el límite permitido (máximo **20% de asistencia de IA**), se declara de manera explícita la distribución del trabajo desarrollado en esta práctica:
