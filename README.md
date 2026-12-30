@@ -15,6 +15,7 @@ se detalla en la sección de comprobaciones.
 | [APE 2](APE2/README.md) | Crecimiento poblacional: solución exponencial, modelo discreto, modelo estocástico y aproximación de Euler | Python, NumPy, Matplotlib | Consola, gráficas y CSV |
 | [APE 3](APE3/README.md) | Cola M/M/1: comparación de métricas teóricas y simuladas | Python, SimPy, NumPy, Matplotlib, Streamlit | Dashboard web local |
 | [APE 4](APE4/README.md) | Modelo SIR por agentes: escenarios y comparación entre Python y NetLogo | Python, SimPy, NumPy, Matplotlib, NetLogo | Consola, gráficas, CSV e interfaz NetLogo |
+| [APE 5](APE5/README.md) | Generador Congruencial Lineal (LCG): implementación, período y semillas en Python y Java | Python, NumPy, Matplotlib, Java | Consola, CSV y gráficas PNG |
 | [APE 6](APE6/README.md) | Validación de generadores LCG: Chi-cuadrado, Kolmogorov-Smirnov y Monte Carlo en Python y Java | Python, NumPy, SciPy, Matplotlib, pandas, Java | Consola, CSV, JSON y PNG |
 | [APE 7](APE7/README.md) | Estimación de π por Monte Carlo: implementaciones equivalentes en Python y Java | Python, Java | Consola, CSV y gráficas PNG |
 | [APE 8](APE8/README.md) | Transformada inversa: generación de uniformes y distribución exponencial | Python, NumPy, pandas, Matplotlib, Java | Consola, CSV y gráficas PNG |
@@ -62,6 +63,16 @@ Simulacion_APEs/
 │   ├── graficas/      <- curvas SIR y comparaciones
 │   ├── pruebas/       <- pruebas unittest
 │   ├── requirements.txt
+│   └── README.md      <- documentación completa de la práctica
+├── APE5/              <- práctica 5: generador congruencial lineal (LCG)
+│   ├── python/        <- CLI y paquete modular (dominio, servicios, infraestructura y presentación)
+│   ├── java/          <- implementación equivalente por capas en Java
+│   ├── tests/         <- pruebas unittest (dominio, período y equivalencia Python/Java)
+│   ├── resultados/    <- secuencias CSV, comparaciones, análisis de período y resumen
+│   ├── graficas/      <- gráficas PNG de secuencia, distribución, semillas y períodos
+│   ├── requirements.txt
+│   ├── ejecutar.sh
+│   ├── .gitignore
 │   └── README.md      <- documentación completa de la práctica
 ├── APE6/              <- práctica 6: validación de generadores LCG
 │   ├── configuraciones.json  <- diseño común para ambos lenguajes
@@ -113,10 +124,10 @@ Simulacion_APEs/
 
 * Python con soporte para las versiones del `requirements.txt` de cada APE.
   Los entornos locales usados en la comprobación son **Python 3.14.7** para
-  APE 1, 2, 3, 8, 9 y 10, **Python 3.12.14** para APE 6 y **Python 3.12.15**
+  APE 1, 2, 3, 5, 8, 9 y 10, **Python 3.12.14** para APE 6 y **Python 3.12.15**
   para APE 4 y APE 7.
 * `pip` y el módulo `venv` disponibles en el intérprete elegido.
-* **JDK 17 o superior**, con `java` y `javac` en PATH, para APE 6, 7, 8, 9 y 10.
+* **JDK 17 o superior**, con `java` y `javac` en PATH, para APE 5, 6, 7, 8, 9 y 10.
 * **NetLogo 7.0.4 o compatible** para abrir y ejecutar el modelo nativo de APE 4.
 
 Cada APE tiene su propio `requirements.txt`. Utiliza un entorno virtual
@@ -125,7 +136,7 @@ independiente para evitar conflictos entre las versiones de sus dependencias.
 ## Instalación por práctica
 
 Desde la raíz del repositorio, entra en la carpeta que quieras preparar
-(`APE1`, `APE2`, `APE3`, `APE4`, `APE6`, `APE7`, `APE8`, `APE9` o `APE10`).
+(`APE1`, `APE2`, `APE3`, `APE4`, `APE5`, `APE6`, `APE7`, `APE8`, `APE9` o `APE10`).
 Por ejemplo:
 
 ```bash
@@ -245,6 +256,27 @@ La figura se guarda en `APE4/graficas/escenarios/normal/comparacion_python_netlo
 La comparación requiere los CSV de ambas herramientas con los mismos parámetros.
 Consulta el [README de APE 4](APE4/README.md) para corridas personalizadas.
 
+### APE 5 — Generador Congruencial Lineal (LCG)
+
+Con el entorno activado y `java` y `javac` en PATH:
+
+```bash
+./ejecutar.sh
+```
+
+O directamente:
+
+```bash
+python python/main.py
+```
+
+Genera 10 000 valores con `a = 1664525`, `c = 1013904223`, `m = 2^32` para la
+semilla principal (`12345`) y la alternativa (`54321`) en Python y Java, verifica
+la coincidencia exacta de ambas secuencias, analiza el período mediante el teorema
+de Hull–Dobell y casos empíricos de contraste, guarda los CSV en `APE5/resultados/`
+y las figuras en `APE5/graficas/`. Consulta el [README de APE 5](APE5/README.md)
+para las tablas comparativas, conclusiones, preguntas de control y opciones CLI.
+
 ### APE 6 — Validación de generadores LCG
 
 Con el entorno activado y `java` y `javac` en PATH:
@@ -329,8 +361,8 @@ Consulta el [README de APE 10](APE10/README.md) para el detalle de cada método.
 ## Pruebas y estado de verificación
 
 Comprobación local del **26 de octubre de 2026** para APE 1-4, del
-**20 de noviembre de 2026** para APE 6 y APE 7, y del **3 de diciembre de 2026**
-para APE 8, APE 9 y APE 10:
+**20 de noviembre de 2026** para APE 6 y APE 7, del **3 de diciembre de 2026**
+para APE 8, APE 9 y APE 10, y del **29 de diciembre de 2026** para APE 5:
 
 | APE | Resultado comprobado | Pruebas automatizadas |
 |---|---|---|
@@ -338,6 +370,7 @@ para APE 8, APE 9 y APE 10:
 | APE 2 | Comparación de los cuatro modelos: valores finales, CSV y gráfica generados | No tiene una suite automatizada; se comprobó la ejecución de la comparación |
 | APE 3 | La interfaz carga y el botón de simulación funciona mediante AppTest de Streamlit | 20 pruebas aprobadas |
 | APE 4 | Motor Python y gráficas de los tres escenarios comprobados | 32 pruebas aprobadas; ejecución nativa en NetLogo pendiente de verificar en esta revisión |
+| APE 5 | Secuencias de 10 000 valores con semillas `12345` y `54321` idénticas entre Python y Java (`0.00e+00`), análisis de período y cuatro gráficas PNG generadas | 12 pruebas aprobadas |
 | APE 6 | Tres configuraciones con estados, frecuencias, estadísticos y decisiones idénticos entre Python y Java; estimación de π verificada | 8 pruebas aprobadas |
 | APE 7 | 20 estados, conteos, π y errores coincidentes entre Python y Java en los cuatro tamaños | 4 pruebas aprobadas |
 | APE 8 | Python y Java compilan y ejecutan; los CSV generados coinciden con los guardados para la semilla 42 | No tiene suite automatizada; se comprobó la ejecución completa |
@@ -358,6 +391,11 @@ python -m unittest discover -s pruebas -v
 ```
 
 ```bash
+# Desde APE5/
+python -m unittest discover -s tests -v
+```
+
+```bash
 # Desde APE6/
 python -m unittest discover -s python/tests -t python -v
 ```
@@ -368,7 +406,7 @@ python3 tests/verificar.py
 ```
 
 Estas comprobaciones terminaron y no dejaron aplicaciones abiertas. Un resultado
-verificado no significa que el proyecto siga ejecutándose: APE 1, 2, 6 y 7 y el
+verificado no significa que el proyecto siga ejecutándose: APE 1, 2, 5, 6 y 7 y el
 motor Python de APE 4 terminan al generar sus salidas; el dashboard de APE 3
 requiere mantener Streamlit activo y la interfaz de APE 4 requiere abrir NetLogo.
 
