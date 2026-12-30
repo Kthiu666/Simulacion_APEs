@@ -1,0 +1,6 @@
+caso,a,c,m,semilla,c_no_nulo,mcd_c_m_uno,div_primos_m,div_cuatro,cumple_hull_dobell,periodo_teorico_garantizado,pasos_evaluados,estados_unicos_observados,ciclo_detectado,preperiodo,periodo_empirico,estado_repetido,descripcion
+lcg_principal,1664525,1013904223,4294967296,12345,SI,SI,SI,SI,SI,4294967296,10000,10000,NO,,,,"Parámetros de la guía (Numerical Recipes, período completo 2^32)"
+completo_modulo_pequeno,5,3,64,1,SI,SI,SI,SI,SI,64,64,64,SI,0,64,1,Módulo pequeño que cumple Hull-Dobell (período completo = 64)
+sin_incremento_c_cero,5,0,64,1,NO,NO,SI,SI,NO,,16,16,SI,0,16,1,Parámetro inadecuado: c = 0 con m potencia de 2 (período reducido = 16)
+violacion_mcd_y_multiplo4,2,4,64,1,SI,NO,NO,NO,NO,,7,7,SI,6,1,60,"Parámetros inadecuados: gcd(c, m) != 1 y 4 no divide a (a-1)"
+colapso_a_cero,4,0,64,3,NO,NO,NO,NO,NO,,4,4,SI,3,1,0,Parámetros degenerados: converge rápidamente al punto fijo 0
